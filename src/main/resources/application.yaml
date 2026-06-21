@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+# ===================== 数据源配置 =====================
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:swaying_lines}?useSSL=false&serverTimezone=UTC&characterEncoding=utf8
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    type: com.zaxxer.hikari.HikariDataSource
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 30000
+
+  # ===================== Redis 配置 =====================
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+      timeout: 2000
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+
+  # ===================== 文件上传限制 =====================
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+# ===================== MyBatis-Plus 配置 =====================
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+# ===================== JWT 配置 =====================
+jwt:
+  secret: ${JWT_SECRET:}
+  expire-time: ${JWT_EXPIRE_TIME:86400000}  # 默认 24 小时 (毫秒)
+
+# ===================== 管理员配置 =====================
+system:
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD:}  # 格式: {noop}明文 或 {bcrypt}加密串
+  upload:
+    path: ${UPLOAD_PATH:./uploads}
+
+server:
+  servlet:
+    context-path: /api
+
+# ===================== 文件存储配置 =====================
+storage:
+  type: ${STORAGE_TYPE:local}  # local 或 oss
+  endpoint: ${OSS_ENDPOINT:}
+  bucket-name: ${OSS_BUCKET_NAME:}
+  access-key: ${OSS_ACCESS_KEY:}
+  secret-key: ${OSS_SECRET_KEY:}
+
+file:
+  upload-path: ${FILE_UPLOAD_PATH:./uploads}
+
+# ===================== AI 配置 =====================
+ai:
+  api-key: ${AI_API_KEY:}
+  model: ${AI_MODEL:deepseek-chat}
+  max-tokens: ${AI_MAX_TOKENS:2000}
